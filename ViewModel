@@ -1,0 +1,55 @@
+using System;
+using System.ComponentModel.DataAnnotations;
+
+namespace RentalManagementSystem.Models
+{
+    public class LoginViewModel
+    {
+        [Required, DataType(DataType.EmailAddress)]
+        public string Email { get; set; }
+        [Required, DataType(DataType.Password)]
+        public string Password { get; set; }
+    }
+
+    public class SignupViewModel
+    {
+        [Required] public string Name { get; set; }
+        [Required, DataType(DataType.EmailAddress)] public string Email { get; set; }
+        [Required, DataType(DataType.Password)] public string Password { get; set; }
+        [Required, DataType(DataType.Password), Compare("Password")] public string ConfirmPassword { get; set; }
+        [Required] public string AccountType { get; set; }
+    }
+
+    public class Property
+    {
+        public Guid PropertyId { get; set; }
+        public Guid LandlordId { get; set; }
+        public string Title { get; set; }
+        public string Description { get; set; }
+        public decimal Price { get; set; }
+        public string Status { get; set; }
+        public DateTime CreatedAt { get; set; }
+        public string Name { get; internal set; }
+        public string Address { get; internal set; }
+        public int Rent { get; internal set; }
+    }
+
+    public class Application
+    {
+        public Guid ApplicationId { get; set; }
+        public Guid PropertyId { get; set; }
+        public Guid TenantId { get; set; }
+        public string Status { get; set; }
+        public DateTime SubmittedAt { get; set; }
+    }
+
+    public class Invoice
+    {
+        public Guid InvoiceId { get; set; }
+        public Guid TenantId { get; set; }
+        public Guid PropertyId { get; set; }
+        public decimal Amount { get; set; }
+        public string Status { get; set; }
+        public DateTime CreatedAt { get; set; }
+    }
+}
